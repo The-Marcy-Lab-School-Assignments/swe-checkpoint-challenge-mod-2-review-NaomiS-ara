@@ -17,8 +17,9 @@
 In this assignment, you will practice implementing classes in JavaScript. There are two coding problems and three short response questions.
 
 **Coding Problems:**
+
 1. **Problem 1** demonstrates **inheritance** and **polymorphism** — a `Notification` parent class with two child classes (`EmailNotification`, `PushNotification`) that each override the `send()` method.
-2. **Problem 2** demonstrates **composition** — a `Library` class that *contains* `Book` objects.
+2. **Problem 2** demonstrates **composition** — a `Library` class that _contains_ `Book` objects.
 
 We've provided example usage that you can use to manually test your code. Do this first.
 
@@ -89,7 +90,11 @@ Create an `EmailNotification` class that extends `Notification` with the followi
 Test your `EmailNotification` class with the following example usage:
 
 ```js
-const email = new EmailNotification("user@example.com", "Your order has shipped!", "Order Update");
+const email = new EmailNotification(
+  "user@example.com",
+  "Your order has shipped!",
+  "Order Update"
+);
 console.log(email);
 // EmailNotification { recipient: "user@example.com", message: "Your order has shipped!", timestamp: Date, subject: "Order Update" }
 console.log(email.send()); // "Sending email to user@example.com with subject 'Order Update': Your order has shipped!"
@@ -109,10 +114,15 @@ Create a `PushNotification` class that extends `Notification` with the following
 Test your `PushNotification` class with the following example usage:
 
 ```js
-const push = new PushNotification("device_token_123", "You have a new message!", "ChatApp", 5);
+const push = new PushNotification(
+  "device_token_123",
+  "You have a new message!",
+  "ChatApp",
+  5
+);
 console.log(push);
 // PushNotification { recipient: "device_token_123", message: "You have a new message!", timestamp: Date, appName: "ChatApp", badge: 5 }
-console.log(push.send()); 
+console.log(push.send());
 // "Sending push from ChatApp to device_token_123: You have a new message! (Badge: 5)"
 ```
 
@@ -122,16 +132,25 @@ Once all classes are implemented, inside the provided `test()` function, test po
 
 ```js
 const test = () => {
-  const email = new EmailNotification("user@example.com", "Welcome to our platform!", "Welcome");
-  const push = new PushNotification("device_token", "New message received", "ChatApp", 3);
+  const email = new EmailNotification(
+    "user@example.com",
+    "Welcome to our platform!",
+    "Welcome"
+  );
+  const push = new PushNotification(
+    "device_token",
+    "New message received",
+    "ChatApp",
+    3
+  );
 
   const notifications = [email, push];
 
   // Polymorphism: same method call, different behavior
-  notifications.forEach(notification => {
+  notifications.forEach((notification) => {
     console.log(notification.send());
   });
-}
+};
 /*
 Output:
 "Sending email to user@example.com with subject 'Welcome': Welcome to our platform!"
@@ -141,7 +160,7 @@ Output:
 
 ## Problem 2: Composition - Library and Book
 
-**Instructions:** In the `src/2-library.js` file, create a `Book` class and a `Library` class that demonstrates **composition** (a library *has* books).
+**Instructions:** In the `src/2-library.js` file, create a `Book` class and a `Library` class that demonstrates **composition** (a library _has_ books).
 
 ### Book class
 
@@ -156,11 +175,15 @@ Create a `Book` class with the following:
 Test your `Book` class with the following example usage:
 
 ```js
-const book1 = new Book("The Great Gatsby", "F. Scott Fitzgerald", "978-0743273565");
+const book1 = new Book(
+  "The Great Gatsby",
+  "F. Scott Fitzgerald",
+  "978-0743273565"
+);
 const book2 = new Book("To Kill a Mockingbird", "Harper Lee", "978-0061120084");
 const book3 = new Book("1984", "George Orwell", "978-0451524935");
 
-console.log(book1); 
+console.log(book1);
 // Book { title: "The Great Gatsby", author: "F. Scott Fitzgerald", isbn: "978-0743273565", isAvailable: true }
 console.log(book2.isAvailable); // true
 ```
@@ -171,8 +194,8 @@ Create a `Library` class with the following:
 
 - **Instance Properties:**
   - `name` (String, public, set by the constructor)
-  - `books` (Array of `Book` objects, *private*, starting value of `[]`)
-  - `checkedOut` (Array of `Book` objects, *private*, starting value of `[]`)
+  - `books` (Array of `Book` objects, _private_, starting value of `[]`)
+  - `checkedOut` (Array of `Book` objects, _private_, starting value of `[]`)
 - **Instance Methods:**
   - `getBooks()` - returns the `books` array (or use `get` syntax)
   - `getCheckedOut()` - returns the `checkedOut` array (or use `get` syntax)
@@ -183,7 +206,11 @@ Create a `Library` class with the following:
 Test your `Library` class with the following example usage:
 
 ```js
-const book1 = new Book("The Great Gatsby", "F. Scott Fitzgerald", "978-0743273565");
+const book1 = new Book(
+  "The Great Gatsby",
+  "F. Scott Fitzgerald",
+  "978-0743273565"
+);
 const book2 = new Book("To Kill a Mockingbird", "Harper Lee", "978-0061120084");
 const book3 = new Book("1984", "George Orwell", "978-0451524935");
 

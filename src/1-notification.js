@@ -2,19 +2,71 @@
 // Implement your Notification, EmailNotification, and PushNotification classes below
 
 class Notification {
-
+constructor(recipient, message, timestamp) {
+    this.recipient = recipient;
+    this.message = message;
+    this.timestamp = timestamp;
 }
 
-class EmailNotification {
+send() {
+return `Sending notification to ${this.recipient}: ${this.message}`;}
+
+getFormattedTimestamp() {
+    return `MM/DD/YYYY`;
+}
+}
+const notification = new Notification("user@example.com", "Hello!");
+console.log(notification.recipient); // "user@example.com"
+console.log(notification.message); // "Hello!"
+console.log(notification.timestamp); // Date object
+console.log(notification.send()); // "Sending notification to user@example.com: Hello!"
+console.log(notification.getFormattedTimestamp()); // "03/15/2024" (depends on current date)
+
+
+
+class EmailNotification extends Notification {
+    constructor(recipient, message, timestamp, subject) {
+        super(recipient, message, timestamp);
+        this.subject = subject;
+    }
+    send() {
+        return `Sending email to ${this.recipient} with subject '${this.subject}': ${this.message}`;
+
+    }
 
 }
+const email = new EmailNotification("user@example.com", "Your order has shipped!", "Order Update");
+console.log(email);
+// EmailNotification { recipient: "user@example.com", message: "Your order has shipped!", timestamp: Date, subject: "Order Update" }
+console.log(email.send()); // "Sending email to user@example.com with subject 'Order Update': Your order has shipped!"
+console.log(email.getFormattedTimestamp()); // Uses inherited method
 
-class PushNotification {
 
+class PushNotification extends Notification {
+    constructor(recipient, message, timestamp, appName, badge) {
+        super(recipient, message, timestamp);
+        this.appName = appName;
+        this.badge = badge;
+    }
+send(){
+    return `Sending push from ${this.appName} to ${this.recipient}: ${this.message} (Badge: ${this.badge})`;
 }
+}
+const push = new PushNotification("device_token_123", "You have a new message!", "ChatApp", 5);
+console.log(push);
+// PushNotification { recipient: "device_token_123", message: "You have a new message!", timestamp: Date, appName: "ChatApp", badge: 5 }
+console.log(push.send()); 
+// "Sending push from ChatApp to device_token_123: You have a new message! (Badge: 5)"
 
 const test = () => {
-
+const email = new EmailNotification("user@example.com", "Welcome to our platform!", "Welcome");
+const push = new PushNotification("device_token", "New message received", "ChatApp", 3);
 }
+const notifications = [email, push];
+notifications.forEach(notification => {
+    console.log(notification.send());
+  });
+
+
 
 module.exports = { Notification, EmailNotification, PushNotification };

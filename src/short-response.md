@@ -16,10 +16,15 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 ### Response 1
 
 1. Your response...
+
 2. Your response...
+
 3. Your response...
+
 4. Your response...
+
 5. Your response...
+
 6. Your response...
 
 ---
@@ -34,9 +39,10 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a)
+In JavaScript, the primary purpose of making a property private in a class is encapsulation. This practice allows developers to hide the internal state and implementation details of an object, preventing external code from directly modifying data and ensuring that the object is always used in a controlled and valid way.
 
-b) Your response...
+b) The reasons someone might choose to make arrays private while the name property is public is because
 
 ---
 
@@ -54,27 +60,30 @@ class BankAccount {
 
   deposit(amount) {
     this.balance += amount;
-    this.transactions.push({ type: 'deposit', amount });
+    this.transactions.push({ type: "deposit", amount });
   }
 
   withdraw(amount) {
     this.balance -= amount;
-    this.transactions.push({ type: 'withdrawal', amount });
+    this.transactions.push({ type: "withdrawal", amount });
   }
 }
 
 // Example usage that demonstrates the problem:
 const account = new BankAccount("Alice", 1000);
-account.balance = 1000000;  // Uh oh! Anyone can modify the balance directly
-account.transactions = [];   // Uh oh! Transaction history can be erased
+account.balance = 1000000; // Uh oh! Anyone can modify the balance directly
+account.transactions = []; // Uh oh! Transaction history can be erased
 ```
 
 a) Identify which properties should be made private and explain why.
 
+- Transactions should be made private
+
 b) Rewrite the `BankAccount` class with proper encapsulation. Include:
-   - Private properties where appropriate
-   - Getter methods to access private data
-   - Any necessary modifications to existing methods
+
+- Private properties where appropriate
+- Getter methods to access private data
+- Any necessary modifications to existing methods
 
 c) Explain why the `withdraw` method in the original code has a logic flaw, and fix it in your rewritten class.
 
@@ -85,7 +94,23 @@ a) Your response...
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  constructor(ownerName, initialBalance, transactions) {
+    this.ownerName = ownerName;
+    this.balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  deposit(amount) {
+    this.balance += amount;
+    this.#transactions.push({ type: "deposit", amount });
+  }
+
+  withdraw(amount) {
+    this.balance -= amount;
+    this.#transactions.push({ type: "withdrawal", amount });
+  }
+}
 ```
 
 c) Your response...
